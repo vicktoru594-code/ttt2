@@ -8,6 +8,9 @@ public class Main {
         
         Car[] toyotaCars = getCarByBrend(cars, "Toyota");
         System.out.println("Найдено Toyota: " + toyotaCars.length);
+	
+	Car[] oldToyotaCars = getCarByBrendAndYearOperational(cars, "Toyota", 3);
+	System.out.println("Toyota старше 3 лет: " + oldToyotaCars.length);
     }
     
     public static Car[] getCarByBrend(Car[] cars, String brend) {
@@ -28,4 +31,23 @@ public class Main {
         
         return result;
     }
+    public static Car[] getCarByBrendAndYearOperational(Car[] cars, String brend, int years) {
+	int currentYear = java.time.Year.now().getValue();
+   	int count = 0;
+    
+	for (Car car : cars) {
+		if (car.getBrand().equals(brend) && (currentYear - car.getYear()) > years) {
+			count++;
+        	}
+    	}
+    
+    	Car[] result = new Car[count];
+    	int index = 0;
+    	for (Car car : cars) {
+        	if (car.getBrand().equals(brend) && (currentYear - car.getYear()) > years) {
+            		result[index++] = car;
+        	}
+    	}
+    
+    return result;
 }
